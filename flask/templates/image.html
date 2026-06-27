@@ -1,0 +1,94 @@
+<html>
+
+<head>
+    <meta name="viewport" content="with=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="static/style1.css">
+    <link rel="stylesheet" href="static/image.css">
+</head>
+
+<body>
+    <section>
+
+        <nav>
+            <h1>HSRP detection</h1>
+            <div class="navlink">
+
+            </div>
+        </nav>
+        {% if redirect %}
+        <script>
+            var a = ('{{redirect}}');
+            setTimeout(function () {
+                window.location.href = a;
+            }, 1000); // 20 seconds
+        </script>
+        {% endif %}
+
+
+        <marquee behavior="scroll" direction="left" scrollamount="5">
+            <a href="https://bookmyhsrp.com/plate/VahanBookingDetail.aspx" target="_blank">Click here for HSRP
+                Booking</a>
+        </marquee>
+        <div class="card">
+            <div class="row">
+                <div class="column" style="margin-left: 15%;">
+                    <span>ORIGNAL IMAGE</span>
+                    {% if filename %}
+                    <center><img src="{{filename}}"></center>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="column" style="margin-bottom: 5%;">
+                <span>RESULT PERCENTAGE</span>
+                {%if result %}
+                <div class={{result}}><span>Result: </span> {{result}}</div>
+                {%endif%}
+            </div>
+
+        </div>
+
+        {% if vehicalinfo %}
+        <div class="container" id="rw">
+            <details>
+                <summary>
+                    <div class="button">
+                        Vehicle Information
+                    </div>
+                    <div class="details-modal-overlay"></div>
+                </summary>
+                <div class="details-modal">
+                    <div class="details-modal-title">
+                        <h1>Vehicle Information</h1>
+                    </div>
+                    <div class="details-modal-content">
+                        <p>
+                        <table>
+                            <div class="table-horizontal-container">
+                                <table class="unfixed-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Attributes</th>
+                                            <th>Details</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for key, value in vehicalinfo.items() %}
+                                        <tr>
+                                            <td>{{ key }}</td>
+                                            <td>{{ value }}</td>
+                                        </tr>
+                                        {%endfor%}
+                                    </tbody>
+
+                                </table>
+                            </div>
+                    </div>
+            </details>
+        </div>
+        {%endif%}
+
+</body>
+
+</html>

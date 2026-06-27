@@ -1,0 +1,6 @@
+flask
+pillow
+opencv-python
+pytesseract
+easyocr
+requests
